@@ -1,3 +1,4 @@
+import useEmblaCarousel from 'embla-carousel-react';
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -148,8 +149,8 @@ function InterestDeck({ items, isDark }) {
   const rowCount = Math.ceil(items.length / perRow);
   const rowMid = (perRow - 1) / 2;
   const cardWidth = isNarrow ? 104 : 136;
-  // Phone cards run a little taller so their descriptions still fit the narrower width.
-  const cardHeight = Math.round(cardWidth * (isNarrow ? 1.32 : 1.2));
+  // Reserve clearance for the tallest card while shorter cards fit their text.
+  const cardHeight = isNarrow ? 128 : 144;
   const rowGap = Math.round(cardHeight * 0.85);
   const spread = Math.max(0, deckWidth / 2 - cardWidth / 2 - 4);
   const tones = INTEREST_CARD_TONES[isDark ? 'dark' : 'light'];
@@ -182,7 +183,7 @@ function InterestDeck({ items, isDark }) {
   };
 
   return (
-    <div ref={deckRef} className="relative h-[310px] md:h-full" onClick={returnCard}>
+    <div ref={deckRef} className="relative h-[270px] md:h-full" onClick={returnCard}>
       {items.map((item, i) => {
         const rest = restFor(i);
         const isDrawn = drawn === i;
@@ -233,9 +234,8 @@ function InterestDeck({ items, isDark }) {
             transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 24 }}
             style={{
               width: cardWidth,
-              height: cardHeight,
+              translate: '0 -50%',
               marginLeft: -cardWidth / 2,
-              marginTop: -cardHeight / 2,
               zIndex: isDrawn ? 30 : isReturning && returning.phase === 'out' ? 25 : i,
               backgroundColor: tones[i % tones.length],
               // A starting value Framer can interpolate from; without it the first dim reads the filter as NaN.
@@ -266,7 +266,21 @@ export default function About() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('about');
   const [page, setPage] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const reducedMotion = useReducedMotion();
+  const [viewportRef, carousel] = useEmblaCarousel({
+    loop: true,
+    duration: reducedMotion ? 0 : 24,
+  });
+
+  useEffect(() => {
+    if (!carousel) return;
+    const syncPage = () => setPage(carousel.selectedScrollSnap());
+    syncPage();
+    carousel.on('select', syncPage).on('reInit', syncPage);
+    return () => {
+      carousel.off('select', syncPage).off('reInit', syncPage);
+    };
+  }, [carousel]);
 
   const [selectedInvolvement, setSelectedInvolvement] = useState(null);
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
@@ -422,10 +436,10 @@ export default function About() {
 
   const allPages = activeTab === 'about' ? [[]] : getPages();
   const totalPages = activeTab === 'about' ? 1 : allPages.length;
-  const currentPageItems = allPages[page] || allPages[0] || [];
+  const isCarousel = activeTab === 'experience' || activeTab === 'projects';
 
   const handleTabChange = (tabId) => {
-    setDirection(1);
+    if (tabId === activeTab) return;
     setPage(0);
     setSelectedInvolvement(null);
     clearTimeout(bubbleFlightTimer.current);
@@ -433,24 +447,18 @@ export default function About() {
     setActiveTab(tabId);
   };
 
-  const goToPage = (newPage) => {
-    setDirection(newPage > page ? 1 : -1);
-    setPage(((newPage % totalPages) + totalPages) % totalPages);
-  };
-
   const contentVariants = {
-    enter: (dir) => ({ x: dir >= 0 ? 40 : -40, opacity: 0 }),
+    enter: { x: 40, opacity: 0 },
     center: { x: 0, opacity: 1 },
-    exit: (dir) => ({ x: dir >= 0 ? -40 : 40, opacity: 0 }),
+    exit: { x: -40, opacity: 0 },
   };
 
-  const renderContent = () => {
+  const renderContent = (currentPageItems) => {
     switch (activeTab) {
       case 'about':
         return (
           <motion.div
             key="about"
-            custom={direction}
             variants={contentVariants}
             initial="enter"
             animate="center"
@@ -467,7 +475,7 @@ export default function About() {
                 <p className={`text-base md:text-xl transition-colors duration-300
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   I obsess over building meaningful, product-focused software for users worldwide.
-                  I'm a senior computer science student with experience across the
+                  I'm a recent computer science graduate with experience across the
                   technology, finance, and aerospace sectors.
                 </p>
                 <p className={`text-base md:text-xl transition-colors duration-300
@@ -503,135 +511,114 @@ export default function About() {
 
       case 'experience':
         return (
-          <motion.div
-            key={`experience-${page}`}
-            custom={direction}
-            variants={contentVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-          >
-            <div className="grid gap-3 md:grid-cols-2">
-              {currentPageItems.map((item, i) => (
-                <div key={i} className={`p-3 rounded-lg transition-colors duration-300 min-h-[120px]
-                  ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
-                  <h4 className={`font-semibold text-lg transition-colors duration-300 text-left
-                    ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
-                    {item.title}
-                  </h4>
-                  <p className={`text-sm transition-colors duration-300 text-left
-                    ${isDark ? 'text-mint_green/90' : 'text-baby_powder opacity-80'}`}>
-                    {item.link ? (
-                      <>
-                        <a
-                          href={item.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-dotted underline-offset-2 hover:decoration-solid"
-                        >
-                          {item.subtitle.split(' • ')[0]}
-                        </a>
-                        {' • '}{item.subtitle.split(' • ')[1]}
-                      </>
-                    ) : item.subtitle}
-                  </p>
-                  <p className={`mt-2 transition-colors duration-300 text-left
-                    ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {currentPageItems.map((item, i) => (
+              <div key={i} className={`p-3 rounded-lg transition-colors duration-300 min-h-[120px]
+                ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
+                <h4 className={`font-semibold text-lg transition-colors duration-300 text-left
+                  ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
+                  {item.title}
+                </h4>
+                <p className={`text-sm transition-colors duration-300 text-left
+                  ${isDark ? 'text-mint_green/90' : 'text-baby_powder opacity-80'}`}>
+                  {item.link ? (
+                    <>
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-dotted underline-offset-2 hover:decoration-solid"
+                      >
+                        {item.subtitle.split(' • ')[0]}
+                      </a>
+                      {' • '}{item.subtitle.split(' • ')[1]}
+                    </>
+                  ) : item.subtitle}
+                </p>
+                <p className={`mt-2 transition-colors duration-300 text-left
+                  ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
         );
 
       case 'projects':
         return (
-          <motion.div
-            key={`projects-${page}`}
-            custom={direction}
-            variants={contentVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-          >
-            <div className="grid gap-3 md:grid-cols-2">
-              {currentPageItems.map((item, i) => (
-                <div key={i} className={`p-3 rounded-lg transition-colors duration-300 min-h-[120px]
-                  ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
-                  <div className="flex items-center gap-2">
-                    <h4 className={`font-semibold text-lg transition-colors duration-300
-                      ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
-                      {item.title}
-                    </h4>
-                    {item.github && (
-                      <a
-                        href={item.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${item.title} on GitHub`}
-                        className={`transition-colors duration-300 hover:scale-110 transform ${isDark ? 'text-mint_green/70 hover:text-mint_green' : 'text-baby_powder/70 hover:text-baby_powder'}`}
-                      >
-                        <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                          <path d={GITHUB_ICON_PATH} />
-                        </svg>
-                      </a>
-                    )}
-                    {/* The repo lived on a private company platform, so the icon stays visible but disabled. */}
-                    {item.githubConfidential && (
-                      <span
-                        tabIndex={0}
-                        aria-label="GitHub was on an internal confidential company platform"
-                        className={`group relative inline-flex cursor-not-allowed outline-none transition-colors duration-300
-                          ${isDark ? 'text-mint_green/30' : 'text-baby_powder/35'}`}
-                      >
-                        <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d={GITHUB_ICON_PATH} />
-                        </svg>
-                        <span
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2 z-20 w-max max-w-[13rem] rounded-md px-2 py-1 text-xs leading-snug shadow-lg opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus:opacity-100
-                            ${isDark ? 'bg-mint_green text-eerie_black' : 'bg-baby_powder text-falu_red'}`}
-                        >
-                          GitHub was on an internal confidential company platform
-                        </span>
-                      </span>
-                    )}
-                    {item.youtube && (
-                      <a
-                        href={item.youtube}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${item.title} demo on YouTube`}
-                        className={`transition-colors duration-300 hover:scale-110 transform ${isDark ? 'text-mint_green/70 hover:text-mint_green' : 'text-baby_powder/70 hover:text-baby_powder'}`}
-                      >
-                        <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                          <path d={YOUTUBE_ICON_PATH} />
-                        </svg>
-                      </a>
-                    )}
-                  </div>
-                  <p className={`text-sm transition-colors duration-300
-                    ${isDark ? 'text-mint_green/90' : 'text-baby_powder opacity-80'}`}>
-                    {item.subtitle}
-                  </p>
-                  <p className={`mt-2 transition-colors duration-300
+          <div className="grid gap-3 md:grid-cols-2">
+            {currentPageItems.map((item, i) => (
+              <div key={i} className={`p-3 rounded-lg transition-colors duration-300 min-h-[120px]
+                ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
+                <div className="flex items-center gap-2">
+                  <h4 className={`font-semibold text-lg transition-colors duration-300
                     ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
-                    {item.description}
-                  </p>
+                    {item.title}
+                  </h4>
+                  {item.github && (
+                    <a
+                      href={item.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.title} on GitHub`}
+                      className={`transition-colors duration-300 hover:scale-110 transform ${isDark ? 'text-mint_green/70 hover:text-mint_green' : 'text-baby_powder/70 hover:text-baby_powder'}`}
+                    >
+                      <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d={GITHUB_ICON_PATH} />
+                      </svg>
+                    </a>
+                  )}
+                  {/* The repo lived on a private company platform, so the icon stays visible but disabled. */}
+                  {item.githubConfidential && (
+                    <span
+                      tabIndex={0}
+                      aria-label="GitHub was on an internal confidential company platform"
+                      className={`group relative inline-flex cursor-not-allowed outline-none transition-colors duration-300
+                        ${isDark ? 'text-mint_green/30' : 'text-baby_powder/35'}`}
+                    >
+                      <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={GITHUB_ICON_PATH} />
+                      </svg>
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2 z-20 w-max max-w-[13rem] rounded-md px-2 py-1 text-xs leading-snug shadow-lg opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus:opacity-100
+                          ${isDark ? 'bg-mint_green text-eerie_black' : 'bg-baby_powder text-falu_red'}`}
+                      >
+                        GitHub was on an internal confidential company platform
+                      </span>
+                    </span>
+                  )}
+                  {item.youtube && (
+                    <a
+                      href={item.youtube}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.title} demo on YouTube`}
+                      className={`transition-colors duration-300 hover:scale-110 transform ${isDark ? 'text-mint_green/70 hover:text-mint_green' : 'text-baby_powder/70 hover:text-baby_powder'}`}
+                    >
+                      <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d={YOUTUBE_ICON_PATH} />
+                      </svg>
+                    </a>
+                  )}
                 </div>
-              ))}
-            </div>
-          </motion.div>
+                <p className={`text-sm transition-colors duration-300
+                  ${isDark ? 'text-mint_green/90' : 'text-baby_powder opacity-80'}`}>
+                  {item.subtitle}
+                </p>
+                <p className={`mt-2 transition-colors duration-300
+                  ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
         );
 
       case 'involvement':
         return (
           <motion.div
             key="involvement"
-            custom={direction}
             variants={contentVariants}
             initial="enter"
             animate="center"
@@ -823,7 +810,6 @@ export default function About() {
         return (
           <motion.div
             key="interests"
-            custom={direction}
             variants={contentVariants}
             initial="enter"
             animate="center"
@@ -975,57 +961,36 @@ export default function About() {
             </h3>
           )}
 
-          {/* Tilted photos, the hover zoom and the interest deck's drawn card all grow past the content
-              box, so only the tabs whose cards slide sideways between pages still clip. */}
-          <div key={activeTab} className={`flex-1 relative z-10 ${activeTab === 'experience' || activeTab === 'projects' ? 'overflow-hidden' : 'overflow-visible'}`}>
-            <AnimatePresence initial={false} mode="wait" custom={direction}>
-              {renderContent()}
-            </AnimatePresence>
-          </div>
-
-          {/* Carousel Navigation */}
-          {totalPages > 1 && activeTab !== 'involvement' && (
-            <div className="flex items-center justify-center gap-3 pt-3 flex-shrink-0">
-              <button
-                onClick={() => goToPage(page - 1)}
-                className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110
-                  ${isDark
-                    ? 'text-mint_green border border-mint_green/40 hover:bg-mint_green/10'
-                    : 'text-baby_powder border border-baby_powder/40 hover:bg-baby_powder/10'
-                  }`}
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-
-              <div className="flex gap-2">
-                {Array.from({ length: totalPages }).map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => goToPage(i)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300
-                      ${i === page
-                        ? isDark ? 'bg-mint_green scale-125' : 'bg-baby_powder scale-125'
-                        : isDark ? 'bg-mint_green/30 hover:bg-mint_green/50' : 'bg-baby_powder/30 hover:bg-baby_powder/50'
-                      }`}
-                  />
+          {isCarousel ? (
+            <div key={activeTab} ref={viewportRef} className="flex-1 min-w-0 overflow-hidden">
+              <div className="flex -ml-3 touch-pan-y select-none cursor-grab active:cursor-grabbing">
+                {allPages.map((items, i) => (
+                  <div key={i} inert={page !== i} className="min-w-0 flex-none w-full pl-3">
+                    {renderContent(items)}
+                  </div>
                 ))}
               </div>
-
-              <button
-                onClick={() => goToPage(page + 1)}
-                className={`w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110
-                  ${isDark
-                    ? 'text-mint_green border border-mint_green/40 hover:bg-mint_green/10'
-                    : 'text-baby_powder border border-baby_powder/40 hover:bg-baby_powder/10'
-                  }`}
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
             </div>
+          ) : (
+            <div key={activeTab} className="flex-1 relative z-10 overflow-visible">
+              {renderContent()}
+            </div>
+          )}
+
+          {isCarousel && totalPages > 1 && (
+            <nav aria-label={`${activeTab} pages`}
+              className={`flex self-center items-center mt-2 shrink-0 rounded-full px-1 bg-white/[0.07] ring-1 ring-inset ring-white/10
+                ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
+              {Array.from({ length: totalPages }, (_, i) => (
+                <button key={i} aria-label={`Page ${i + 1} of ${totalPages}`}
+                  aria-current={page === i ? 'page' : undefined}
+                  onClick={() => carousel?.scrollTo(i, reducedMotion)}
+                  className="group grid place-items-center w-6 h-7 rounded-full">
+                  <span className={`block w-2.5 h-2.5 rounded-full bg-current motion-safe:transition-all duration-200
+                    ${page === i ? 'opacity-85' : 'scale-75 opacity-35 group-hover:opacity-65 group-hover:scale-100'}`} />
+                </button>
+              ))}
+            </nav>
           )}
         </div>
       </motion.div>

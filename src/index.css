@@ -4,6 +4,30 @@
 @tailwind components;
 @tailwind utilities;
 
+#about :is(button, a[href]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #about :is(button, a[href]) {
+    transition: translate 160ms ease-out, scale 140ms ease-out,
+      background-color 180ms, color 180ms, box-shadow 180ms, transform 180ms;
+  }
+
+  @media (hover: hover) {
+    #about button:enabled:not([aria-pressed]):hover,
+    #about a[href]:hover {
+      translate: 0 -1px;
+    }
+  }
+
+  #about :is(button:enabled, a[href]):active {
+    scale: 0.96;
+    transition-duration: 80ms;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
