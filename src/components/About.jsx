@@ -369,6 +369,7 @@ export default function About() {
           ${isDark ? 'border-mint_green/40' : 'border-baby_powder/30'}`}>
           {tabs.map((tab) => (
             <button
+              data-sound="primary"
               key={tab.id}
               onClick={() => handleTabChange(tab.id)}
               className={`relative overflow-hidden flex-[1_0_auto] md:flex-none whitespace-nowrap px-1.5 sm:px-3 md:px-5 py-1.5 rounded-lg text-xs sm:text-sm md:text-base font-medium transition-all duration-300 transform md:hover:scale-105
@@ -405,6 +406,7 @@ export default function About() {
                 Work Experience
               </h3>
               <a
+                data-sound="primary"
                 href="/Resume_Elijah_Walker.pdf"
                 alt="alt text"
                 target="_blank"

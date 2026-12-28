@@ -27,10 +27,13 @@ function Home() {
 // ThemeProvider sits above the router so the light/dark choice carries between pages.
 function App() {
   useEffect(() => {
-    const click = new Audio('/button.wav')
-    click.volume = 0.24
+    const primary = new Audio('/button1.mp3')
+    const secondary = new Audio('/button2.mp3')
+    primary.volume = secondary.volume = 0.24
     const playClick = (event) => {
-      if (!event.target.closest('button:enabled, a[href], [role="button"]')) return
+      const control = event.target.closest('button:enabled, a[href], [role="button"]')
+      if (!control) return
+      const click = control.dataset.sound === 'primary' ? primary : secondary
       click.currentTime = 0
       click.play().catch(() => {})
     }
