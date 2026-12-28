@@ -178,18 +178,18 @@ export default function About() {
             className="space-y-6"
           >
             <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-              <div className="flex-1 space-y-4">
-                <p className={`min-h-[3rem] sm:min-h-0 text-base md:text-xl transition-colors duration-300
+              <div className="flex-1 space-y-3 md:space-y-4">
+                <p className={`min-h-[2.5rem] sm:min-h-0 text-[15px] leading-5 md:text-xl transition-colors duration-300
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   Hi, I'm Elijah. I'm <TypingPhrase />
                 </p>
-                <p className={`text-base md:text-xl transition-colors duration-300
+                <p className={`text-[15px] leading-5 md:text-xl transition-colors duration-300
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   I obsess over building meaningful, product-focused software for users worldwide.
                   I'm a recent computer science graduate with experience across the
                   technology, finance, and aerospace sectors.
                 </p>
-                <p className={`text-base md:text-xl transition-colors duration-300
+                <p className={`text-[15px] leading-5 md:text-xl transition-colors duration-300
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   Interested in connecting? Say <a href="mailto:hello@elijahwalker.me" className="hover:underline">hello@elijahwalker.me</a>
                 </p>
@@ -208,7 +208,7 @@ export default function About() {
                     alt="Elijah Walker"
                     // The wrapper carries the click handlers; clicks bubble up to it from here, so
                     // putting them on the image too would count every click twice.
-                    className="w-40 h-40 md:w-56 md:h-56 rounded-full object-cover object-top shadow-lg border-4 transition-all duration-300 hover:scale-105"
+                    className="w-32 h-32 md:w-56 md:h-56 rounded-full object-cover object-top shadow-lg border-4 transition-all duration-300 hover:scale-105"
                     style={{
                       borderColor: isDark ? 'rgba(245, 240, 225, 0.5)' : '#7b2d26'
                     }}
@@ -222,15 +222,15 @@ export default function About() {
 
       case 'experience':
         return (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid max-md:h-full max-md:auto-rows-fr gap-2 md:gap-3 md:grid-cols-2">
             {currentPageItems.map((item, i) => (
-              <div key={i} className={`p-3 rounded-lg transition-colors duration-300 min-h-[120px]
+              <div key={i} className={`max-md:flex max-md:flex-col max-md:justify-center p-3 rounded-lg transition-colors duration-300 min-h-[120px]
                 ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
-                <h4 className={`font-semibold text-lg transition-colors duration-300 text-left
+                <h4 className={`font-semibold text-base md:text-lg transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
                   {item.title}
                 </h4>
-                <p className={`text-sm transition-colors duration-300 text-left
+                <p className={`text-[13px] leading-4 md:text-sm transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green/90' : 'text-baby_powder opacity-80'}`}>
                   {item.link ? (
                     <>
@@ -247,7 +247,7 @@ export default function About() {
                     </>
                   ) : item.subtitle}
                 </p>
-                <p className={`mt-2 transition-colors duration-300 text-left
+                <p className={`mt-1 text-sm md:mt-2 md:text-base transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   {item.description}
                 </p>
@@ -258,12 +258,12 @@ export default function About() {
 
       case 'projects':
         return (
-          <div className="grid h-full auto-rows-fr gap-3 md:grid-cols-2">
+          <div className="grid h-full auto-rows-fr gap-2 md:gap-3 md:grid-cols-2">
             {currentPageItems.map((item, i) => (
               <div key={i} className={`flex flex-col justify-center p-3 rounded-lg transition-colors duration-300 min-h-[120px]
                 ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
                 <div className="flex items-center gap-2">
-                  <h4 className={`font-semibold text-lg transition-colors duration-300
+                  <h4 className={`font-semibold text-base md:text-lg transition-colors duration-300
                     ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
                     {item.title}
                   </h4>
@@ -315,11 +315,11 @@ export default function About() {
                     </a>
                   )}
                 </div>
-                <p className={`text-sm transition-colors duration-300
+                <p className={`text-[13px] leading-4 md:text-sm transition-colors duration-300
                   ${isDark ? 'text-mint_green/90' : 'text-baby_powder opacity-80'}`}>
                   {item.subtitle}
                 </p>
-                <p className={`mt-2 transition-colors duration-300
+                <p className={`mt-1 text-sm md:mt-2 md:text-base transition-colors duration-300
                   ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
                   {item.description}
                 </p>
@@ -334,14 +334,14 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="relative py-20 px-4 overflow-hidden">
+    <section id="about" className="relative py-10 px-3 md:py-20 md:px-4 overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className={`max-w-6xl mx-auto rounded-3xl px-5 md:px-8 py-4 shadow-2xl backdrop-blur-xl transition-colors duration-300 relative z-10 flex flex-col
-          min-h-[36rem] min-[370px]:min-h-[33rem] min-[500px]:min-h-[29rem] md:min-h-0 md:h-[350px]
+        className={`max-w-6xl mx-auto rounded-3xl p-3 md:px-8 md:py-4 shadow-2xl backdrop-blur-xl transition-colors duration-300 relative z-10 flex flex-col
+          min-h-[29rem] min-[370px]:min-h-[26rem] md:min-h-0 md:h-[350px]
           ${isDark
             ? 'bg-gradient-to-br from-dark-800/40 via-dark-900/30 to-dark-800/40 border border-mint_green/20 shadow-[0_8px_32px_0_rgba(245,240,225,0.1)]'
             : 'bg-gradient-to-br from-baby_powder/30 via-baby_powder/20 to-baby_powder/20 border border-falu_red/20 shadow-[0_8px_32px_0_rgba(123,45,38,0.15)]'
@@ -371,7 +371,7 @@ export default function About() {
 
         {/* Navigation Tabs: one compact segmented row on phones, separate pills from md up.
             If a very narrow phone still can't fit it, the row scrolls sideways instead of wrapping. */}
-        <div className={`relative z-10 flex-shrink-0 mb-4 md:mb-6 flex flex-nowrap w-full overflow-x-auto rounded-xl border p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+        <div className={`relative z-10 flex-shrink-0 mb-3 md:mb-6 flex flex-nowrap w-full overflow-x-auto rounded-xl border p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
           md:w-auto md:flex-wrap md:justify-center md:gap-2 md:overflow-visible md:rounded-none md:border-0 md:p-0
           ${isDark ? 'border-mint_green/40' : 'border-baby_powder/30'}`}>
           {tabs.map((tab) => (
@@ -406,8 +406,8 @@ export default function About() {
         <div className="flex-1 max-w-3xl mx-auto w-full relative z-10 flex flex-col min-h-0">
           {/* Static section header */}
           {activeTab === 'experience' && (
-            <div className="flex items-baseline justify-between gap-4 mb-3 flex-shrink-0">
-              <h3 className={`text-2xl font-bold transition-colors duration-300
+            <div className="flex items-baseline justify-between gap-4 mb-2 md:mb-3 flex-shrink-0">
+              <h3 className={`text-xl md:text-2xl font-bold transition-colors duration-300
                 ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
                 Work Experience
               </h3>
@@ -428,15 +428,15 @@ export default function About() {
             </div>
           )}
           {activeTab === 'projects' && (
-            <h3 className={`text-2xl font-bold mb-3 flex-shrink-0 transition-colors duration-300
+            <h3 className={`text-xl max-md:leading-[34px] md:text-2xl font-bold mb-2 md:mb-3 flex-shrink-0 transition-colors duration-300
               ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
               Technical Projects
             </h3>
           )}
 
           {isCarousel ? (
-            <div key={activeTab} ref={viewportRef} className="min-w-0 overflow-hidden flex-1">
-              <div className="flex -ml-3 max-md:min-h-full touch-pan-y select-none cursor-grab active:cursor-grabbing">
+            <div key={activeTab} ref={viewportRef} className="min-w-0 overflow-hidden flex-1 max-md:flex max-md:flex-col">
+              <div className="flex -ml-3 max-md:min-h-full max-md:flex-1 touch-pan-y select-none cursor-grab active:cursor-grabbing">
                 {allPages.map((items, i) => (
                   <div key={i} inert={page !== i} className="min-w-0 flex-none w-full pl-3">
                     {renderContent(items)}
