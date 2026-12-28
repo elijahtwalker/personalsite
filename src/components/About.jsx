@@ -55,6 +55,7 @@ export default function About() {
   const { isDark } = useTheme();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('about');
+  const [fillOrigin, setFillOrigin] = useState('50% 50%');
   const [page, setPage] = useState(0);
   const reducedMotion = useReducedMotion();
   const [viewportRef, carousel] = useEmblaCarousel({
@@ -148,8 +149,11 @@ export default function About() {
   const totalPages = activeTab === 'about' ? 1 : allPages.length;
   const isCarousel = activeTab === 'experience' || activeTab === 'projects';
 
-  const handleTabChange = (tabId) => {
+  const handleTabChange = (tabId, event) => {
     if (tabId === activeTab) return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    setFillOrigin(event.detail === 0 ? '50% 50%' :
+      `${100 * (event.clientX - left) / width}% ${100 * (event.clientY - top) / height}%`);
     setPage(0);
     setActiveTab(tabId);
   };
@@ -371,7 +375,7 @@ export default function About() {
             <button
               data-sound="primary"
               key={tab.id}
-              onClick={() => handleTabChange(tab.id)}
+              onClick={(event) => handleTabChange(tab.id, event)}
               className={`relative overflow-hidden flex-[1_0_auto] md:flex-none whitespace-nowrap px-1.5 sm:px-3 md:px-5 py-1.5 rounded-lg text-xs sm:text-sm md:text-base font-medium transition-all duration-300 transform md:hover:scale-105
                 ${activeTab === tab.id
                   ? isDark
@@ -385,10 +389,9 @@ export default function About() {
               {activeTab === tab.id && (
                 <motion.span
                   className={`absolute inset-0 rounded-lg ${isDark ? 'bg-mint_green' : 'bg-baby_powder'}`}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ originX: 0 }}
+                  initial={reducedMotion ? false : { clipPath: `circle(0% at ${fillOrigin})` }}
+                  animate={{ clipPath: `circle(142% at ${fillOrigin})` }}
+                  transition={{ duration: 0.42, ease: [0.25, 0.6, 0.35, 1] }}
                 />
               )}
               <span className="relative z-10">{tab.label}</span>
