@@ -270,6 +270,7 @@ export default function About() {
                   {item.github && (
                     <a
                       href={item.github}
+                      data-sound="primary"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${item.title} on GitHub`}
