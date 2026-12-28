@@ -179,9 +179,9 @@ export default function About() {
           >
             <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
               <div className="flex-1 space-y-3 md:space-y-4">
-                <p className={`min-h-[2.5rem] sm:min-h-0 text-[15px] leading-5 md:text-xl transition-colors duration-300
+                <p className={`max-sm:flex max-sm:flex-col max-sm:justify-end min-h-[2.5rem] sm:min-h-0 text-[15px] leading-5 md:text-xl transition-colors duration-300
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
-                  Hi, I'm Elijah. I'm <TypingPhrase />
+                  <span>Hi, I'm Elijah. I'm <TypingPhrase /></span>
                 </p>
                 <p className={`text-[15px] leading-5 md:text-xl transition-colors duration-300
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
