@@ -112,10 +112,10 @@ export default function About() {
   ];
 
   const experienceItems = [
-    { title: 'Software Engineer Intern', company: 'Microsoft', link: 'https://www.microsoft.com/en-us/power-platform/products/power-bi', description: 'Power BI Growth & Distribution Team working with React, TypeScript, C#, .NET, and LLMs.' },
-    { title: 'Software Engineer Intern', company: 'Goldman Sachs', link: 'https://marquee.gs.com/welcome/our-platform/portfolio-analytics', description: 'Marquee Portfolio Analytics Team working with React, Redux, Python, Java, and Vert.X.' },
-    { title: 'Software Engineer Intern', company: 'Bell Flight', description: 'Innovation Flight Controls Software Team working with Python, DXL, and Azure DevOps.' },
-    { title: 'Research Assistant', company: 'CVMC Lab', description: 'Stable Diffusion Model Development for Enhanced Audio Synthesis for Video Generation.' }
+    { title: 'Software Engineer Intern', subtitle: 'Microsoft • May 2026 - August 2026', link: 'https://www.microsoft.com/en-us/power-platform/products/power-bi', description: 'Power BI Growth & Distribution Team working with React, TypeScript, C#, .NET, and LLMs.' },
+    { title: 'Software Engineer Intern', subtitle: 'Goldman Sachs • June 2025 - August 2025', link: 'https://marquee.gs.com/welcome/our-platform/portfolio-analytics', description: 'Marquee Portfolio Analytics Team working with React, Redux, Python, Java, and Vert.X.' },
+    { title: 'Software Engineer Intern', subtitle: 'Bell Flight • June 2024 - August 2024', description: 'Innovation Flight Controls Software Team working with Python, DXL, and Azure DevOps.' },
+    { title: 'Research Assistant', subtitle: 'CVMC Lab • August 2024 - November 2024', description: 'Stable Diffusion Model Development for Enhanced Audio Synthesis for Video Generation.' }
   ];
 
   const projectItems = [
@@ -222,26 +222,32 @@ export default function About() {
 
       case 'experience':
         return (
-          <div className="grid gap-3 md:h-full md:grid-cols-2">
+          <div className="grid gap-3 md:grid-cols-2">
             {currentPageItems.map((item, i) => (
-              <div key={i} className={`flex flex-col justify-center p-3 rounded-lg transition-colors duration-300 min-h-[120px]
+              <div key={i} className={`p-3 rounded-lg transition-colors duration-300 min-h-[120px]
                 ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
-                <h4 className={`flex items-baseline justify-between gap-2 font-semibold text-base sm:text-lg !leading-tight transition-colors duration-300 text-left
+                <h4 className={`font-semibold text-lg transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
-                  <span>{item.title}</span>
-                  {item.link ? (
-                    <a
-                      href={item.link}
-                      data-sound="off"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-right font-medium underline decoration-dotted underline-offset-2 hover:decoration-solid"
-                    >
-                      {item.company}
-                    </a>
-                  ) : <span className="text-right font-medium">{item.company}</span>}
+                  {item.title}
                 </h4>
-                <p className={`mt-1 transition-colors duration-300 text-left
+                <p className={`text-sm transition-colors duration-300 text-left
+                  ${isDark ? 'text-mint_green/90' : 'text-baby_powder opacity-80'}`}>
+                  {item.link ? (
+                    <>
+                      <a
+                        href={item.link}
+                        data-sound="off"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-dotted underline-offset-2 hover:decoration-solid"
+                      >
+                        {item.subtitle.split(' • ')[0]}
+                      </a>
+                      {' • '}{item.subtitle.split(' • ')[1]}
+                    </>
+                  ) : item.subtitle}
+                </p>
+                <p className={`mt-2 transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   {item.description}
                 </p>
@@ -333,7 +339,7 @@ export default function About() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className={`max-w-6xl mx-auto rounded-3xl px-5 md:px-8 py-4 shadow-2xl backdrop-blur-xl transition-colors duration-300 relative z-10 flex flex-col h-auto ${isCarousel ? '' : 'md:h-[350px]'}
+        className={`max-w-6xl mx-auto rounded-3xl px-5 md:px-8 py-4 shadow-2xl backdrop-blur-xl transition-colors duration-300 relative z-10 flex flex-col h-auto ${activeTab === 'projects' ? '' : 'md:h-[350px]'}
           ${isDark
             ? 'bg-gradient-to-br from-dark-800/40 via-dark-900/30 to-dark-800/40 border border-mint_green/20 shadow-[0_8px_32px_0_rgba(245,240,225,0.1)]'
             : 'bg-gradient-to-br from-baby_powder/30 via-baby_powder/20 to-baby_powder/20 border border-falu_red/20 shadow-[0_8px_32px_0_rgba(123,45,38,0.15)]'
@@ -427,7 +433,7 @@ export default function About() {
           )}
 
           {isCarousel ? (
-            <div key={activeTab} ref={viewportRef} className="shrink-0 min-w-0 overflow-hidden">
+            <div key={activeTab} ref={viewportRef} className={`min-w-0 overflow-hidden ${activeTab === 'experience' ? 'flex-1' : 'shrink-0'}`}>
               <div className="flex -ml-3 touch-pan-y select-none cursor-grab active:cursor-grabbing">
                 {allPages.map((items, i) => (
                   <div key={i} inert={page !== i} className="min-w-0 flex-none w-full pl-3">
