@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import Hero from './components/Hero'
@@ -25,6 +26,18 @@ function Home() {
 
 // ThemeProvider sits above the router so the light/dark choice carries between pages.
 function App() {
+  useEffect(() => {
+    const click = new Audio('/button.wav')
+    click.volume = 0.24
+    const playClick = (event) => {
+      if (!event.target.closest('button:enabled, a[href], [role="button"]')) return
+      click.currentTime = 0
+      click.play().catch(() => {})
+    }
+    document.addEventListener('click', playClick, true)
+    return () => document.removeEventListener('click', playClick, true)
+  }, [])
+
   return (
     <ThemeProvider>
       <BrowserRouter>
