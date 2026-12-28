@@ -258,7 +258,7 @@ export default function About() {
 
       case 'projects':
         return (
-          <div className="grid gap-3 md:h-full md:grid-cols-2">
+          <div className="grid h-full auto-rows-fr gap-3 md:grid-cols-2">
             {currentPageItems.map((item, i) => (
               <div key={i} className={`flex flex-col justify-center p-3 rounded-lg transition-colors duration-300 min-h-[120px]
                 ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
@@ -339,7 +339,7 @@ export default function About() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className={`max-w-6xl mx-auto rounded-3xl px-5 md:px-8 py-4 shadow-2xl backdrop-blur-xl transition-colors duration-300 relative z-10 flex flex-col h-auto ${activeTab === 'projects' ? '' : 'md:h-[350px]'}
+        className={`max-w-6xl mx-auto rounded-3xl px-5 md:px-8 py-4 shadow-2xl backdrop-blur-xl transition-colors duration-300 relative z-10 flex flex-col h-auto md:h-[350px]
           ${isDark
             ? 'bg-gradient-to-br from-dark-800/40 via-dark-900/30 to-dark-800/40 border border-mint_green/20 shadow-[0_8px_32px_0_rgba(245,240,225,0.1)]'
             : 'bg-gradient-to-br from-baby_powder/30 via-baby_powder/20 to-baby_powder/20 border border-falu_red/20 shadow-[0_8px_32px_0_rgba(123,45,38,0.15)]'
@@ -433,7 +433,7 @@ export default function About() {
           )}
 
           {isCarousel ? (
-            <div key={activeTab} ref={viewportRef} className={`min-w-0 overflow-hidden ${activeTab === 'experience' ? 'flex-1' : 'shrink-0'}`}>
+            <div key={activeTab} ref={viewportRef} className="min-w-0 overflow-hidden flex-1">
               <div className="flex -ml-3 touch-pan-y select-none cursor-grab active:cursor-grabbing">
                 {allPages.map((items, i) => (
                   <div key={i} inert={page !== i} className="min-w-0 flex-none w-full pl-3">
