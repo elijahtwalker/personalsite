@@ -112,10 +112,10 @@ export default function About() {
   ];
 
   const experienceItems = [
-    { title: 'Software Engineer Intern', company: 'Microsoft', dates: 'May–Aug 2026', link: 'https://www.microsoft.com/en-us/power-platform/products/power-bi', description: 'Power BI Growth & Distribution Team working with React, TypeScript, C#, .NET, and LLMs.' },
-    { title: 'Software Engineer Intern', company: 'Goldman Sachs', dates: 'Jun–Aug 2025', link: 'https://marquee.gs.com/welcome/our-platform/portfolio-analytics', description: 'Marquee Portfolio Analytics Team working with React, Redux, Python, Java, and Vert.X.' },
-    { title: 'Software Engineer Intern', company: 'Bell Flight', dates: 'Jun–Aug 2024', description: 'Innovation Flight Controls Software Team working with Python, DXL, and Azure DevOps.' },
-    { title: 'Research Assistant', company: 'CVMC Lab', dates: 'Aug–Nov 2024', description: 'Stable Diffusion Model Development for Enhanced Audio Synthesis for Video Generation.' }
+    { title: 'Software Engineer Intern', company: 'Microsoft', link: 'https://www.microsoft.com/en-us/power-platform/products/power-bi', description: 'Power BI Growth & Distribution Team working with React, TypeScript, C#, .NET, and LLMs.' },
+    { title: 'Software Engineer Intern', company: 'Goldman Sachs', link: 'https://marquee.gs.com/welcome/our-platform/portfolio-analytics', description: 'Marquee Portfolio Analytics Team working with React, Redux, Python, Java, and Vert.X.' },
+    { title: 'Software Engineer Intern', company: 'Bell Flight', description: 'Innovation Flight Controls Software Team working with Python, DXL, and Azure DevOps.' },
+    { title: 'Research Assistant', company: 'CVMC Lab', description: 'Stable Diffusion Model Development for Enhanced Audio Synthesis for Video Generation.' }
   ];
 
   const projectItems = [
@@ -226,7 +226,7 @@ export default function About() {
             {currentPageItems.map((item, i) => (
               <div key={i} className={`p-3 rounded-lg transition-colors duration-300 min-h-[120px]
                 ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
-                <h4 className={`font-semibold text-lg transition-colors duration-300 text-left
+                <h4 className={`flex items-baseline justify-between gap-2 font-semibold text-base sm:text-lg transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
                   {item.link ? (
                     <a
@@ -238,13 +238,9 @@ export default function About() {
                     >
                       {item.company}
                     </a>
-                  ) : item.company}
+                  ) : <span>{item.company}</span>}
+                  <span className="text-right text-sm font-medium">{item.title}</span>
                 </h4>
-                <p className={`flex flex-wrap items-baseline justify-between gap-x-2 text-left text-sm
-                  ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
-                  <span className="font-medium">{item.title}</span>
-                  <span className="whitespace-nowrap tabular-nums opacity-85">{item.dates}</span>
-                </p>
                 <p className={`mt-2 transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   {item.description}
