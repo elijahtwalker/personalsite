@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="relative pt-16 pb-8 md:pt-20 md:pb-10">
-      <div className="max-w-6xl mx-auto px-4 grid grid-cols-3 items-center">
+      <div className="max-w-6xl mx-auto px-4 flex items-center justify-between gap-4">
 
         {/* Left: social icons */}
         <div className="flex items-center gap-3 md:gap-5 justify-start">
@@ -29,53 +29,12 @@ export default function Footer() {
           </a>
         </div>
 
-        {/* Center: copyright */}
-        <p className={`${textClass} text-center text-xs md:text-sm tracking-widest uppercase`}>&copy; 2026 Elijah Walker</p>
-
-        {/* Right: webring */}
-        <div className="flex justify-end">
-          <div className={`flex items-center gap-1 md:gap-1.5 transition-colors duration-300 ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
-            <a
-              href="https://cs.utdring.com/#elijahwalker.me?nav=prev"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Previous site in the UTD CS webring"
-              className="p-1 opacity-50 hover:opacity-100 transition-all duration-200 hover:-translate-x-0.5"
-            >
-              <svg className="h-3 w-3 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </a>
-            <a
-              href="https://cs.utdring.com/#elijahwalker.me"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="UTD CS Webring"
-              className="px-0.5 opacity-70 hover:opacity-100 transition-opacity duration-200"
-            >
-              <img
-                src="https://cs.utdring.com/icon.white.svg"
-                alt="UTD CS Webring"
-                className="w-4 h-auto md:w-5"
-                style={isDark
-                  ? { filter: 'brightness(0) saturate(100%) invert(94%) sepia(10%) saturate(200%) hue-rotate(358deg) brightness(103%) contrast(93%)' }
-                  : {}
-                }
-              />
-            </a>
-            <a
-              href="https://cs.utdring.com/#elijahwalker.me?nav=next"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Next site in the UTD CS webring"
-              className="p-1 opacity-50 hover:opacity-100 transition-all duration-200 hover:translate-x-0.5"
-            >
-              <svg className="h-3 w-3 md:h-3.5 md:w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </a>
-          </div>
-        </div>
+        <small className={`${textClass} flex items-baseline gap-2 text-right text-sm md:text-base`}>
+          <span className="tabular-nums">&copy; {new Date().getFullYear()}</span>
+          <span className={`text-base md:text-lg font-semibold ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
+            Elijah Walker
+          </span>
+        </small>
 
       </div>
     </footer>
