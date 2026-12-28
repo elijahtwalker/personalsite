@@ -32,7 +32,7 @@ function App() {
     primary.volume = secondary.volume = 0.24
     const playClick = (event) => {
       const control = event.target.closest('button:enabled, a[href], [role="button"]')
-      if (!control) return
+      if (!control || control.dataset.sound === 'off') return
       const click = control.dataset.sound === 'primary' ? primary : secondary
       click.currentTime = 0
       click.play().catch(() => {})
