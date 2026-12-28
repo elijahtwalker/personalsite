@@ -4,7 +4,6 @@ export default function Footer() {
   const { isDark } = useTheme();
 
   const iconClass = `transition-colors duration-300 ${isDark ? 'text-mint_green hover:text-mint_green/80' : 'text-baby_powder hover:text-baby_powder/70'}`;
-  const textClass = `transition-colors duration-300 ${isDark ? 'text-mint_green/70' : 'text-baby_powder/60'}`;
 
   return (
     <footer className="relative pt-16 pb-8 md:pt-20 md:pb-10">
@@ -29,11 +28,8 @@ export default function Footer() {
           </a>
         </div>
 
-        <small className={`${textClass} flex items-baseline gap-2 text-right text-sm md:text-base`}>
-          <span className="tabular-nums">&copy; {new Date().getFullYear()}</span>
-          <span className={`text-base md:text-lg font-semibold ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
-            Elijah Walker
-          </span>
+        <small className={`text-right text-base md:text-lg font-semibold transition-colors duration-300 ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
+          &copy; {new Date().getFullYear()} Elijah Walker
         </small>
 
       </div>

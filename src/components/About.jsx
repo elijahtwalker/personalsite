@@ -112,10 +112,10 @@ export default function About() {
   ];
 
   const experienceItems = [
-    { title: 'Software Engineer Intern', subtitle: 'Microsoft • May 2026 - August 2026', link: 'https://www.microsoft.com/en-us/power-platform/products/power-bi', description: 'Power BI Growth & Distribution Team working with React, TypeScript, C#, .NET, and LLMs.' },
-    { title: 'Software Engineer Intern', subtitle: 'Goldman Sachs • June 2025 - August 2025', link: 'https://marquee.gs.com/welcome/our-platform/portfolio-analytics', description: 'Marquee Portfolio Analytics Team working with React, Redux, Python, Java, and Vert.X.' },
-    { title: 'Software Engineer Intern', subtitle: 'Bell Flight • June 2024 - August 2024', description: 'Innovation Flight Controls Software Team working with Python, DXL, and Azure DevOps.' },
-    { title: 'Research Assistant', subtitle: 'CVMC Lab • August 2024 - November 2024', description: 'Stable Diffusion Model Development for Enhanced Audio Synthesis for Video Generation.' }
+    { title: 'Software Engineer Intern', company: 'Microsoft', dates: 'May 2026 - Aug 2026', link: 'https://www.microsoft.com/en-us/power-platform/products/power-bi', description: 'Power BI Growth & Distribution Team working with React, TypeScript, C#, .NET, and LLMs.' },
+    { title: 'Software Engineer Intern', company: 'Goldman Sachs', dates: 'Jun 2025 - Aug 2025', link: 'https://marquee.gs.com/welcome/our-platform/portfolio-analytics', description: 'Marquee Portfolio Analytics Team working with React, Redux, Python, Java, and Vert.X.' },
+    { title: 'Software Engineer Intern', company: 'Bell Flight', dates: 'Jun 2024 - Aug 2024', description: 'Innovation Flight Controls Software Team working with Python, DXL, and Azure DevOps.' },
+    { title: 'Research Assistant', company: 'CVMC Lab', dates: 'Aug 2024 - Nov 2024', description: 'Stable Diffusion Model Development for Enhanced Audio Synthesis for Video Generation.' }
   ];
 
   const projectItems = [
@@ -230,21 +230,21 @@ export default function About() {
                   ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
                   {item.title}
                 </h4>
-                <p className={`text-sm transition-colors duration-300 text-left
-                  ${isDark ? 'text-mint_green/90' : 'text-baby_powder opacity-80'}`}>
-                  {item.link ? (
-                    <>
+                <p className={`flex flex-wrap items-baseline gap-x-2 text-left transition-colors duration-300
+                  ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
+                  <strong className="text-base font-semibold">
+                    {item.link ? (
                       <a
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="underline decoration-dotted underline-offset-2 hover:decoration-solid"
                       >
-                        {item.subtitle.split(' • ')[0]}
+                        {item.company}
                       </a>
-                      {' • '}{item.subtitle.split(' • ')[1]}
-                    </>
-                  ) : item.subtitle}
+                    ) : item.company}
+                  </strong>
+                  <span className="ml-auto whitespace-nowrap text-right text-sm opacity-90">{item.dates}</span>
                 </p>
                 <p className={`mt-2 transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
@@ -453,6 +453,7 @@ export default function About() {
                 ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
               {Array.from({ length: totalPages }, (_, i) => (
                 <button key={i} aria-label={`Page ${i + 1} of ${totalPages}`}
+                  data-sound="primary"
                   aria-current={page === i ? 'page' : undefined}
                   onClick={() => carousel?.scrollTo(i, reducedMotion)}
                   className="group grid place-items-center w-6 h-7 rounded-full">
