@@ -226,7 +226,7 @@ export default function About() {
             {currentPageItems.map((item, i) => (
               <div key={i} className={`p-3 rounded-lg transition-colors duration-300 min-h-[120px]
                 ${isDark ? 'bg-dark-950 border border-mint_green/60' : 'bg-baby_powder/20 border border-baby_powder/60'}`}>
-                <h4 className={`flex items-baseline justify-between gap-2 font-semibold text-base sm:text-lg transition-colors duration-300 text-left
+                <h4 className={`flex items-baseline justify-between gap-2 font-semibold text-base sm:text-lg !leading-tight transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green' : 'text-baby_powder'}`}>
                   {item.link ? (
                     <a
@@ -239,9 +239,9 @@ export default function About() {
                       {item.company}
                     </a>
                   ) : <span>{item.company}</span>}
-                  <span className="text-right text-sm font-medium">{item.title}</span>
+                  <span className="text-right font-medium">{item.title}</span>
                 </h4>
-                <p className={`mt-2 transition-colors duration-300 text-left
+                <p className={`mt-1 transition-colors duration-300 text-left
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   {item.description}
                 </p>
