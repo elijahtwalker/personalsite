@@ -179,7 +179,7 @@ export default function About() {
           >
             <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
               <div className="flex-1 space-y-4">
-                <p className={`text-base md:text-xl transition-colors duration-300
+                <p className={`min-h-[3rem] sm:min-h-0 text-base md:text-xl transition-colors duration-300
                   ${isDark ? 'text-mint_green/95' : 'text-baby_powder'}`}>
                   Hi, I'm Elijah. I'm <TypingPhrase />
                 </p>
@@ -340,7 +340,8 @@ export default function About() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className={`max-w-6xl mx-auto rounded-3xl px-5 md:px-8 py-4 shadow-2xl backdrop-blur-xl transition-colors duration-300 relative z-10 flex flex-col h-auto md:h-[350px]
+        className={`max-w-6xl mx-auto rounded-3xl px-5 md:px-8 py-4 shadow-2xl backdrop-blur-xl transition-colors duration-300 relative z-10 flex flex-col
+          min-h-[36rem] min-[370px]:min-h-[33rem] min-[500px]:min-h-[29rem] md:min-h-0 md:h-[350px]
           ${isDark
             ? 'bg-gradient-to-br from-dark-800/40 via-dark-900/30 to-dark-800/40 border border-mint_green/20 shadow-[0_8px_32px_0_rgba(245,240,225,0.1)]'
             : 'bg-gradient-to-br from-baby_powder/30 via-baby_powder/20 to-baby_powder/20 border border-falu_red/20 shadow-[0_8px_32px_0_rgba(123,45,38,0.15)]'
@@ -435,7 +436,7 @@ export default function About() {
 
           {isCarousel ? (
             <div key={activeTab} ref={viewportRef} className="min-w-0 overflow-hidden flex-1">
-              <div className="flex -ml-3 touch-pan-y select-none cursor-grab active:cursor-grabbing">
+              <div className="flex -ml-3 max-md:min-h-full touch-pan-y select-none cursor-grab active:cursor-grabbing">
                 {allPages.map((items, i) => (
                   <div key={i} inert={page !== i} className="min-w-0 flex-none w-full pl-3">
                     {renderContent(items)}
@@ -444,7 +445,7 @@ export default function About() {
               </div>
             </div>
           ) : (
-            <div key={activeTab} className="flex-1 relative z-10 overflow-visible">
+            <div key={activeTab} className="flex-1 relative z-10 overflow-visible max-md:grid max-md:items-center">
               {renderContent()}
             </div>
           )}
